@@ -11,11 +11,10 @@
 		"homepage": "idk im lazy"
 	},
 	"license": "MIT",
-	"icon": "assets/luckbrew/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.luckbrew.LuckBrew"
+			"com.example.LuckBrew"
 		]
 	},
 	"depends": {
