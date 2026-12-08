@@ -10,6 +10,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
+import net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public final class FishingLoot {
 
@@ -48,7 +50,13 @@ public final class FishingLoot {
                     pool.add(item(Items.EXPERIENCE_BOTTLE, 2));
                     pool.add(item(Items.SPONGE, 1));
                     pool.add(item(Items.HEART_OF_THE_SEA, 1));
-                    pool.add(item(Items.TRIDENT, 1));
+                    pool.add(
+                        LootItem.lootTableItem(Items.TRIDENT)
+                        .setWeight(1)
+                        .apply(SetItemDamageFunction.setDamage(
+                        UniformGenerator.between(0.55F, 0.75F)
+                       ))
+                    );
 
                     pool.add(item(Items.IRON_INGOT, 1));
                     pool.add(item(Items.GOLD_INGOT, 1));
