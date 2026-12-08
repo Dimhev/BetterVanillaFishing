@@ -1,4 +1,4 @@
-package com.example.luckbrew;
+package com.example;
 
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
