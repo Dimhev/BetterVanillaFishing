@@ -3,13 +3,10 @@
 	"id": "luckbrew",
 	"version": "${version}",
 	"name": "Luck Brew",
-	"description": "A mod that just expands fishing in Minecraft.",
+	"description": "Nautilus shell brews Potion of Luck. And something else",
 	"authors": [
 		"Dimhev"
 	],
-	"contact": {
-		"homepage": "idk im lazy"
-	},
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
