@@ -54,7 +54,7 @@ public final class FishingLoot {
                         LootItem.lootTableItem(Items.TRIDENT)
                         .setWeight(1)
                         .apply(SetItemDamageFunction.setDamage(
-                        UniformGenerator.between(0.55F, 0.75F)
+                        UniformGenerator.between(0.35F, 0.75F)
                        ))
                     );
 
