@@ -5,10 +5,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.zombie.Drowned;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -19,12 +19,12 @@ public final class LuckPerks {
     public static void register() {
         ServerLivingEntityEvents.AFTER_DEATH.register((victim, damageSource) -> {
             if (!(damageSource.getEntity() instanceof ServerPlayer player)) return;
-            if (victim.getType() != EntityType.DROWNED) return;
+            if (!(victim instanceof Drowned drowned)) return;
             if (!(victim.level() instanceof ServerLevel level)) return;
 
             if (!player.hasEffect(MobEffects.LUCK)) return;
 
-            ItemStack heldTrident = victim.getItemBySlot(EquipmentSlot.MAINHAND);
+            ItemStack heldTrident = drowned.getItemBySlot(EquipmentSlot.MAINHAND);
 
             if (!heldTrident.is(Items.TRIDENT)) return;
 
@@ -40,13 +40,13 @@ public final class LuckPerks {
 
             if (level.getRandom().nextFloat() < chance) {
                 ItemStack drop = heldTrident.copy();
-                victim.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                drowned.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 
                 float remainingDurability = 0.20f + level.getRandom().nextFloat() * 0.20f;
                 int damage = (int) (drop.getMaxDamage() * (1.0f - remainingDurability));
                 drop.setDamageValue(Math.min(damage, drop.getMaxDamage() - 1));
 
-                dropItem(level, victim, drop);
+                dropItem(level, drowned, drop);
             }
         });
     }
