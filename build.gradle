@@ -24,7 +24,7 @@ repositories {
 dependencies {
     minecraft "com.mojang:minecraft:${project.findProperty('minecraft_version') ?: '26.3'}"
     implementation "net.fabricmc:fabric-loader:${project.findProperty('loader_version') ?: '0.18.6'}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.findProperty('fabric_version') ?: '0.143.0+26.3'}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.findProperty('fabric_version') ?: '0.161.0+26.3'}"
 }
 
 processResources {
