@@ -5,9 +5,10 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -18,12 +19,12 @@ public final class LuckPerks {
     public static void register() {
         ServerLivingEntityEvents.AFTER_DEATH.register((victim, damageSource) -> {
             if (!(damageSource.getEntity() instanceof ServerPlayer player)) return;
-            if (!(victim instanceof Drowned drowned)) return;
+            if (victim.getType() != EntityType.DROWNED) return;
             if (!(victim.level() instanceof ServerLevel level)) return;
 
             if (!player.hasEffect(MobEffects.LUCK)) return;
 
-            ItemStack heldTrident = drowned.getItemBySlot(EquipmentSlot.MAINHAND);
+            ItemStack heldTrident = victim.getItemBySlot(EquipmentSlot.MAINHAND);
 
             if (!heldTrident.is(Items.TRIDENT)) return;
 
@@ -39,13 +40,13 @@ public final class LuckPerks {
 
             if (level.getRandom().nextFloat() < chance) {
                 ItemStack drop = heldTrident.copy();
-                drowned.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                victim.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 
                 float remainingDurability = 0.20f + level.getRandom().nextFloat() * 0.20f;
                 int damage = (int) (drop.getMaxDamage() * (1.0f - remainingDurability));
                 drop.setDamageValue(Math.min(damage, drop.getMaxDamage() - 1));
 
-                dropItem(level, drowned, drop);
+                dropItem(level, victim, drop);
             }
         });
     }
@@ -63,12 +64,12 @@ public final class LuckPerks {
         return 0;
     }
 
-    private static void dropItem(ServerLevel level, Drowned drowned, ItemStack stack) {
+    private static void dropItem(ServerLevel level, LivingEntity victim, ItemStack stack) {
         ItemEntity entity = new ItemEntity(
                 level,
-                drowned.getX(),
-                drowned.getY() + 0.5,
-                drowned.getZ(),
+                victim.getX(),
+                victim.getY() + 0.5,
+                victim.getZ(),
                 stack
         );
         entity.setDefaultPickUpDelay();
