@@ -13,6 +13,7 @@ public class LuckBrew implements ModInitializer {
 	public void onInitialize() {
 		FishingLoot.register();
 		LuckPerks.register();
+		BlockLuckPerks.register();
 		LOGGER.info("[{}] initialized", MOD_ID);
 	}
 
